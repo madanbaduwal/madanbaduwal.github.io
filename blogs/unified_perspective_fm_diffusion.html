@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Unified Perspective on Diffusion and Flow Matching by Sagar Shrestha">
-    <meta name="author" content="Sagar Shrestha">
-    <title>Unified Perspective on Diffusion and Flow Matching | Sagar Shrestha</title>
+    <meta name="description" content="Unified Perspective on Diffusion and Flow Matching by Madan Baduwal">
+    <meta name="author" content="Madan Baduwal">
+    <title>Unified Perspective on Diffusion and Flow Matching | Madan Baduwal</title>
     <link rel="icon" type="image/png" href="../assets/favicon.png">
     
     <!-- Fonts -->
@@ -40,12 +40,13 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="../index.html" class="nav-brand">Sagar Shrestha</a>
+            <a href="../index.html" class="nav-brand">Madan Baduwal</a>
             <ul class="nav-menu">
                 <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
                 <li class="nav-item"><a href="../index.html#research" class="nav-link">Research</a></li>
                 <li class="nav-item"><a href="../index.html#blogs" class="nav-link">Blogs</a></li>
                 <li class="nav-item"><a href="../assets/cv.pdf" class="nav-link" target="_blank">CV</a></li>
+                <li class="nav-item"><a href="../assets/Resume.pdf" class="nav-link" target="_blank" rel="noopener">Resume</a></li>
             </ul>
             <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
                 <i class="fas fa-moon" id="theme-icon"></i>
@@ -187,7 +188,7 @@
                 <p>
                   
                   Flow matching is inspired by normalizing flow based generative models <span class="blue">[Papamakarios et al., 2021]</span>. There the idea is to estimate an invertible map \(\Psi: \mathbb{R}^d \to \mathbb{R}^d\), called a flow, that maps samples from \(p_0\) to that from \(p_T\), i.e., \(x_0 \sim p_0 \implies \Psi(x_0) \sim p_T\), and vice versa, i.e., \(x_T \sim p_T \implies \Psi^{-1}(x_T) \sim p_0\). 
-                  However, directly estimating such a map is challenging <a href="https://shresthasagar.github.io/blogs/flow_matching.html">[Flow matching blog]</a>.
+                  However, directly estimating such a map is challenging <a href="https://madanbaduwal.github.io/blogs/flow_matching.html">[Flow matching blog]</a>.
                   Continuous normalizing flow <span class="blue">[Chen et al., 2018]</span> was proposed to circumvent the need for estimating the flow \(\Psi\) by instead defining a differentiable time-dependent flow \(\Psi_t\) for \(t \in [0, T]\) such that the final flow at \(t = T\) is the desired map \(\Psi = \Psi_T\). This time dependent flow is related to the probability path \(p_t, t \in [0, T]\) as 
                   \[\Psi_t(x_0) \sim p_t, ~ t \in [0, T].  \]
           
@@ -221,7 +222,7 @@
                   \[
                   \min_{\theta} ~~\mathcal{L}_{\text{FM}}(\theta) = \mathbb{E}_{x_t \sim p_t} \left[ \left\| v_\theta(x_t, t) - u_t(x_t) \right\|^2 \right]. \tag{4}
                   \]
-                  However, this ideal objective is intractable because the true velocity field \(u_t\) is unknown. Instead, FM considers the following conditional flow matching objective, which has the same minimizer as that of Eq. (4) <span class="blue">[Lipman et al., 2023, Albergo et al., 2023, Liu et al., 2023]</span> <a href="https://shresthasagar.github.io/blogs/flow_matching.html">[my FM blog]</a>:
+                  However, this ideal objective is intractable because the true velocity field \(u_t\) is unknown. Instead, FM considers the following conditional flow matching objective, which has the same minimizer as that of Eq. (4) <span class="blue">[Lipman et al., 2023, Albergo et al., 2023, Liu et al., 2023]</span> <a href="https://madanbaduwal.github.io/blogs/flow_matching.html">[my FM blog]</a>:
                   \[
                   \min_{\theta} ~~\mathcal{L}_{\text{CFM}}(\theta) = \mathbb{E}_{z \sim q(z), x_t \sim p_t(x_t|z)} \left[ \left\| v_\theta(x_t, t) - u_t(x_t|z) \right\|^2 \right], \tag{5}
                   \]
