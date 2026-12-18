@@ -31,4 +31,4 @@ These terms may be updated; the effective date above shows the latest version.
 
 Questions about this page: open an issue or message the owner through [github.com/madanbaduwal](https://github.com/madanbaduwal).
 
-[Privacy Policy](/privacy/) · [Home](/)
+[Privacy Policy](/privacy) · [Home](/)
